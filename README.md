@@ -1,16 +1,16 @@
-# Verdant Bowl — Next.js ecommerce app (no backend)
+# AquaZone — Next.js ecommerce app (no backend)
 
-A full working Next.js App Router shop built from the exported Verdant Bowl
-static site (`workspace/your_files/fresh-salad-site/fresh-salad-site.html`).
-All wording, prices, nutrition and photos come from that exported site.
-Nothing was copied from the original Saladify template site.
+A full working Next.js App Router shop for an ornamental-fish seller.
+All wording, prices and photos are sample content stored in local files.
+Nothing was copied from any outside template site.
 
 ## Reuse this shop for another business
 
 This project is a template. See **CUSTOMIZE.md** for the exact steps:
 copy the folder, edit only `src/lib/site.ts` for brand, hero, contact,
 delivery, currency, owner email and colours, edit `src/lib/products.ts`
-for products, categories, testimonials and journal, swap the photos in
+for products, categories and testimonials (journal posts are `.md`
+files in `content/blog/`), swap the photos in
 `public/images/`, then run `npm install`, `npm run dev` and
 `npm run build`.
 
@@ -41,53 +41,63 @@ build does not warn about a `package-lock.json` in a parent folder.
 
 ## Routes
 
-- `/` — home: lime hero with the Rainbow Crunch Bowl photo, ribbon, menu
-  preview, why-it-works facts, how-it-works steps, farm section,
-  testimonials and journal preview
-- `/products` — all six bowls, with search, category filters and sorting
-- `/products/[slug]` — product detail: ingredients, calories and protein,
-  price, quantity, add to cart, related bowls
+- `/` — home: centred blue hero (80% of the screen height, with the navbar
+  on it on desktop), ribbon, Fish-only preview (first four fish),
+  aquarium panel, Fish Food / Medicine / Accessories preview (max four;
+  a "coming soon" note when empty), care panel, testimonials and
+  journal preview
+- `/products` — all categories in grouped sections, with search, sort
+  and "Jump to" category links
+- `/fish`, `/fish-food`, `/medicine`, `/accessories` — the four
+  category pages (Fish grouped by Guppies / Mollies / Community fish)
+- `/products/[slug]` — product detail for any category: price,
+  description, size/sizeLabel, age (fish), quantity, add to cart,
+  related products. Fish show "Care notes", other categories "Details"
 - `/cart` — quantities, remove, subtotal, delivery and total (fallback
   page; the cart icon opens the sidebar instead)
 - `/checkout` — delivery only: name, delivery address and phone number
   (all required). Placing an order saves it in the browser and shows a
-  confirmation with an order number (for example `VB-…`)
-- `/about` — farm story, facts and how-it-works
-- `/blog` — the three journal notes from the exported site
+  confirmation with an order number (for example `AZ-…`)
+- `/about` — care story, facts and a three-step packing text
+- `/blog` — the three aquarium notes
 - `/contact` — contact form; the message is saved in the browser only
+
+To add products in any category, see **ADDING-PRODUCTS.md** (copy one
+block in `src/lib/products.ts`, put the photo in `public/images/`,
+run `npm run build`). Items marked `sample: true` are examples: they
+show in your own `npm run dev` preview but are hidden on the live
+site.
 
 ## Currency and delivery — Tk
 
-- Every price is shown in **Tk**. The numbers are the same as before —
-  for example 11.50 is now **Tk 11.50** — with no FX conversion and no
-  new prices invented. To set real Tk prices, edit the `price` of each
-  bowl in `src/lib/products.ts` (stored as a plain Tk amount, e.g.
-  Tk 11.50 is `11.5`; `formatPrice` in the same file is what renders
-  every price, adding the currency label and two decimals).
+- Every price is shown in **Tk**. These are **sample prices** for the
+  placeholder fish — replace them with real values in `src/lib/products.ts`
+  (a plain Tk amount, e.g. Tk 180.00 is `180`; `formatPrice` in the
+  same file renders every price with two decimals).
 - Delivery is a **flat Tk 120 on every delivery order**, with no
   free-delivery threshold. Subtotal + Tk 120 = total, in the cart
-  sidebar, on `/cart` and at checkout. The old 3.95 / free-over-25
-  rule is gone. Extra toppings are Tk 0.75 each (`0.75` — the same
-  0.75 number as before, in Tk).
+  sidebar, on `/cart` and at checkout. An extra fish is Tk 80 (`80`).
 
 ## Cart — sidebar, not a page
 
-- The cart icon sits on the **left side of the menu**, next to the
-  Verdant Bowl brand in the header, and at the left of the toolbar on
-  `/products`. It shows a live count badge for the total items in the cart.
+- The cart icon sits in the **right-hand action group in the header**
+  (search, hamburger, cart, Order Now). It shows a live count badge for the
+  total items in the cart.
 - Clicking the cart icon opens a **slide-in cart sidebar** (not the cart
-  page): every added product with its photo, name, price, quantity
+  page): every added fish with its photo, name, price, quantity
   − / + controls and remove, plus subtotal, Tk 120 delivery and total.
   It has a Checkout button, a close button and a dimmed overlay, and
   works on phone width with no horizontal overflow. `/cart` still exists
   as a fallback page.
-- Add to cart is on every product: every card on home and on `/products`,
-  and on every `/products/[slug]` product page. Adding the same product
-  again increases its quantity instead of adding a duplicate line, and
-  you can add as many different products as you like.
+- Add to cart is on every `/products/[slug]` product page. Cards on the
+  home page and `/products` are links to that page (home cards also show
+  the fish's description and price on hover) and do not add to the cart
+  directly. Adding the same fish again increases its quantity instead of
+  adding a duplicate line, and you can add as many different fish as you
+  like.
 - Cart is a React context (`src/lib/cart.tsx`, drawer state included)
   persisted to `localStorage` under a key derived from the brand slug
-  in `src/lib/site.ts` (`verdant-bowl-cart-v1` for this shop), so it
+  in `src/lib/site.ts` (`aquazone-cart-v1` for this shop), so it
   survives a reload.
 
 ## Checkout and email to the shop owner
@@ -95,16 +105,16 @@ build does not warn about a `package-lock.json` in a parent folder.
 - Checkout asks for **name, delivery address and phone number** — all
   required. There is no payment step.
 - Orders are saved to `localStorage` under a key derived from the
-  brand slug in `src/lib/site.ts` (`verdant-bowl-orders-v1` for this
-  shop). Contact messages and newsletter signups are saved the same
-  way (`verdant-bowl-contact-v1`, `verdant-bowl-newsletter-v1`).
+  brand slug in `src/lib/site.ts` (`aquazone-orders-v1` for this
+  shop). Contact messages are saved the same
+  way (`aquazone-contact-v1`).
 - **No backend, no API, no database and no payment provider — so the
   app itself cannot send email.** The shop-owner email is a single
   setting in `src/lib/site.ts` (`siteConfig.shopOwnerEmail`, re-exported
   as `SHOP_OWNER_EMAIL` from `src/lib/shop.ts`), currently empty
   because no address was given.
   - If you set it to the shop owner's real address, the order
-    confirmation shows an **“Email order to the shop”** button. That
+    confirmation shows an **"Email order to the shop"** button. That
     opens the visitor's own email app with a pre-filled email
     (subject `New order <order number>`, with every line item,
     quantity and price, subtotal, Tk 120 delivery, total, and the
@@ -119,35 +129,20 @@ build does not warn about a `package-lock.json` in a parent folder.
 
 ## Ecommerce, all client-side
 
-- Search filters by bowl name and ingredient. Sorting: featured, price
-  low/high, calories low/high, protein high/low.
+- Search filters by product name, keywords and category label across
+  all categories. Sorting: featured, price low/high, size low/high
+  (fish groups only).
 - No backend, no API, no database and no payment provider.
 
-## What came from the exported site
+## Images in this build
 
-- Colours: lime `#eef7cf` / `#dcefb2`, deep green `#14401f` / `#0c2c14`,
-  orange `#ff4b1e`, cream `#fdf8ec`, paper `#fffdf6`
-- All six bowls, with their exact names, prices, descriptions, calories
-  and protein, and their tags (Vegan, Filling, High protein, Served
-  cold, Changes daily)
-- All 10 photos, extracted from the exported file's inlined images into
-  `public/images/` — no external hotlinks
-- Hero copy, claims, ribbon, farm text, testimonials and journal notes,
-  word for word from the exported site
+- Simple local SVG fish illustrations and aquarium scenes in
+  `public/images/` — placeholders only. Replace them with real fish
+  photos when available; no external hotlinks are used.
 
 ## What could not be carried over
 
-- **Soups / Powercups categories:** the exported HTML has no soups or
-  powercups at all — its real categories are All bowls, Greens, Grains
-  and Noodles, and those are the filters in `/products`. Soup and powercup
-  dishes from the original template site were deliberately not copied.
-- **A working checkout / payment:** the exported site had no cart,
-  checkout or payment flow (its order buttons led to a contact page), so
-  checkout here is a mock that saves the order locally and takes no
-  payment.
-- **Phone / email for the shop:** the exported site lists only
-  14 Market Lane and opening hours (daily 10 am – 9 pm), so no phone
-  number or email address was invented for the contact page.
-- **The dark foil-cloth hero:** the exported file that was converted
-  already had the lime hero with a bowl photo, so that is what this app
-  uses. The foil cloth is not in this app.
+- **A working checkout / payment:** there is no payment flow; checkout
+  saves the order locally and takes no payment.
+- **Phone / email for the shop:** no phone number or email address was
+  provided, so none was invented for the contact page.

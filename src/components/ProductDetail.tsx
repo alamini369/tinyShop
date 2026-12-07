@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import { formatPrice, PRODUCTS, type Product } from "@/lib/products";
+import {
+  formatPrice,
+  getMainCategory,
+  getPublicProducts,
+  type Product,
+} from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 import ProductCard from "./ProductCard";
 
@@ -12,12 +17,19 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug)
-    .sort((a, b) =>
-      a.category === product.category && b.category !== product.category
-        ? -1
-        : 0,
-    )
+  const main = getMainCategory(product.mainCategory);
+  const isFish = product.mainCategory === "fish";
+
+  const related = getPublicProducts()
+    .filter((p) => p.slug !== product.slug)
+    .sort((a, b) => {
+      const aSame = a.mainCategory === product.mainCategory ? 0 : 1;
+      const bSame = b.mainCategory === product.mainCategory ? 0 : 1;
+      if (aSame !== bSame) return aSame - bSame;
+      const aSub = a.subCategory === product.subCategory ? 0 : 1;
+      const bSub = b.subCategory === product.subCategory ? 0 : 1;
+      return aSub - bSub;
+    })
     .slice(0, 3);
 
   function handleAdd() {
@@ -26,10 +38,18 @@ export default function ProductDetail({ product }: { product: Product }) {
     window.setTimeout(() => setAdded(false), 2500);
   }
 
+  const metaBits = [
+    product.size != null ? `${product.size} cm` : product.sizeLabel,
+    product.age,
+    product.tag,
+  ].filter(Boolean);
+
   return (
     <div className="wrap">
       <p className="crumbs">
-        <Link href="/products">Products</Link> / {product.categoryLabel} /{" "}
+        <Link href="/products">Products</Link> /{" "}
+        <Link href={main.href}>{main.label}</Link>
+        {product.subCategory ? <> / {product.categoryLabel}</> : null} /{" "}
         {product.name}
       </p>
       <div className="detail-grid">
@@ -45,20 +65,21 @@ export default function ProductDetail({ product }: { product: Product }) {
           <h1>{product.name}</h1>
           <p className="detail-price">{formatPrice(product.price)}</p>
           <p className="detail-desc">{product.description}</p>
-          <p className="nutri">
-            {product.calories} kcal · {product.protein} g protein ·{" "}
-            {product.tag}
-          </p>
-          <h2>Ingredients</h2>
-          <ul className="ingredients">
-            {product.ingredients.map((item) => (
+          {metaBits.length > 0 && (
+            <p className="nutri">{metaBits.join(" · ")}</p>
+          )}
+          <h2>{isFish ? "Care notes" : "Details"}</h2>
+          <ul className="care-notes">
+            {product.care.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p>
-            Six toppings are included in the price. Extra toppings are{" "}
-            {formatPrice(siteConfig.extraToppingPrice)} each, cheese included.
-          </p>
+          {isFish && (
+            <p>
+              Every fish ships with basic care notes. One extra fish costs{" "}
+              {formatPrice(siteConfig.extraFishPrice)} when added to an order.
+            </p>
+          )}
           <div className="buy-row">
             <label htmlFor="qty">
               Quantity
@@ -97,21 +118,22 @@ export default function ProductDetail({ product }: { product: Product }) {
             <p className="notice" role="status">
               Added to your cart.{" "}
               <button type="button" className="remove-btn" onClick={openCart}>
-                View cart →
+                View cart
               </button>
             </p>
           )}
           <p>
-            Your bowl is chopped on the board and tossed with dressing in
-            front of you. Ready in about five minutes.
+            {isFish
+              ? "Your fish is packed carefully for delivery and arrives with simple care steps to help it settle into your tank."
+              : "Packed carefully with your order and delivered to your door."}
           </p>
         </div>
       </div>
 
       <section className="block">
-        <p className="kicker">More delicious picks</p>
-        <h2>More bowls to try</h2>
-        <div className="dish-grid">
+        <p className="kicker">More healthy picks</p>
+        <h2>More to explore</h2>
+        <div className="fish-card-grid">
           {related.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}

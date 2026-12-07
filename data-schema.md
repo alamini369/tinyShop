@@ -1,76 +1,103 @@
-# Verdant Bowl — Data Schema
+# AquaZone — Data Schema
 
 All data is local: constants in TypeScript files, plus browser
 localStorage at runtime. There is no database and no API.
 
 ## Catalogue — `src/lib/products.ts`
 
-### `Category`
+### Categories
 
 ```ts
-export type Category = "greens" | "grains" | "noodles";
+export type MainCategory = "fish" | "fish-food" | "medicine" | "accessories";
+export type FishSubCategory = "guppies" | "mollies" | "community";
+export type Category = FishSubCategory; // backwards-compatible alias
 ```
+
+Each main category has its own page: `/fish`, `/fish-food`, `/medicine`,
+`/accessories`. Sub-categories (`FISH_SUB_CATEGORIES`, labels Guppies /
+Mollies / Community fish) exist only inside Fish.
 
 ### `Product`
 
 ```ts
 export interface Product {
-  slug: string;          // URL-safe id, e.g. "rainbow-crunch-bowl"
-  name: string;          // display name
-  price: number;         // plain amount in Tk, e.g. 11.5 = Tk 11.50
-  calories: number;      // kcal per bowl
-  protein: number;       // grams of protein per bowl
-  tag: string;           // short badge, e.g. "Vegan", "High protein"
-  category: Category;    // greens | grains | noodles
-  categoryLabel: string; // display label, e.g. "Greens"
-  description: string;   // one line shown on cards and product pages
-  ingredients: string[]; // shown on the product page
-  image: string;         // path under /images/
-  alt: string;           // image alt text
-  searchText: string;    // extra keywords for menu search
+  slug: string;            // URL-safe id, e.g. "rainbow-guppy"
+  name: string;            // display name
+  price: number;           // plain amount in Tk, e.g. 180 = Tk 180.00
+  mainCategory: MainCategory;
+  subCategory?: FishSubCategory; // fish only; omit otherwise
+  categoryLabel: string;   // display label, e.g. "Guppies", "Fish food"
+  size?: number;           // fish: length in cm
+  sizeLabel?: string;      // others: e.g. "50 g pack", "For small tanks"
+  age?: string;            // fish only, e.g. "Adult"
+  tag: string;             // short badge, e.g. "Colourful", "Hardy"
+  description: string;
+  care: string[];          // fish: care notes; others: key details
+  image: string;           // path under /images/
+  alt: string;
+  searchText: string;      // extra keywords for product search
+  sample?: boolean;        // example item: preview only, hidden live
 }
 ```
+
+`sample: true` items are examples: they show in the owner's
+`npm run dev` preview but are hidden on the live public site (category
+pages, Products page, search, product pages, cart/checkout). See
+`ADDING-PRODUCTS.md` for how to add real products.
 
 ### `CATEGORIES`
 
 ```ts
 export const CATEGORIES: { id: Category | "all"; label: string }[] = [
-  { id: "all", label: "All bowls" },
-  { id: "greens", label: "Greens" },
-  { id: "grains", label: "Grains" },
-  { id: "noodles", label: "Noodles" },
+  { id: "all", label: "All fish" },
+  { id: "guppies", label: "Guppies" },
+  { id: "mollies", label: "Mollies" },
+  { id: "community", label: "Community fish" },
 ];
 ```
 
-### Current products (6)
+### Current products (6 real fish + 3 sample items)
 
-| slug | name | price | kcal | protein | tag | category |
+Sample prices — replace them with real prices later.
+
+| slug | name | price | size | age | tag | main / sub-category |
 | --- | --- | --- | --- | --- | --- | --- |
-| rainbow-crunch-bowl | Rainbow Crunch Bowl | 11.50 | 420 | 9 | Vegan | greens |
-| golden-grain-bowl | Golden Grain Bowl | 12.75 | 540 | 16 | Filling | grains |
-| charred-chicken-caesar | Charred Chicken Caesar | 13.25 | 480 | 32 | High protein | greens |
-| sesame-noodle-toss | Sesame Noodle Toss | 11.95 | 510 | 13 | Served cold | noodles |
-| market-garden-bowl | Market Garden Bowl | 10.95 | 390 | 8 | Changes daily | greens |
-| avocado-green-bowl | Avocado Green Bowl | 12.25 | 450 | 11 | Vegan | greens |
+| rainbow-guppy | Rainbow Guppy | 180.00 | 4 cm | Adult | Colourful | fish / guppies |
+| neon-guppy | Neon Guppy | 200.00 | 4 cm | Adult | Live bearer | fish / guppies |
+| black-molly | Black Molly | 260.00 | 7 cm | Adult | Hardy | fish / mollies |
+| silver-molly | Silver Molly | 250.00 | 7 cm | Adult | Peaceful | fish / mollies |
+| neon-tetra | Neon Tetra | 120.00 | 3 cm | Adult | Schooling | fish / community |
+| orange-platy | Orange Platy | 160.00 | 5 cm | Adult | Live bearer | fish / community |
+| example-fish-food | Sample — Tropical Flake Food | 250.00 | — (50 g pack) | — | For guppies & mollies | fish-food (sample) |
+| example-medicine | Sample — Water Conditioner | 320.00 | — | — | Water care | medicine (sample) |
+| example-accessory | Sample — Small Aquarium Filter | 1450.00 | — (For small tanks) | — | Everyday gear | accessories (sample) |
 
-**Prices are relabelled, not converted.** The numbers above are the
-old dollar amounts, now shown in Tk (e.g. Tk 11.50). Real Tk prices
-are still needed — see `plan.md`. Change a price by editing the
-`price` field (stored as a plain amount in Tk, e.g. Tk 11.50 is
-`11.5`); every display goes through `formatPrice()`:
+Money is stored as plain Tk amounts and formatted only at display time
+via `formatPrice()`:
 
 ```ts
 export function formatPrice(n: number): string {
-  // n is a plain amount in Tk; e.g. 11.5 becomes "Tk 11.50"
+  // n is a plain amount in Tk; e.g. 180 becomes "Tk 180.00"
   return `${siteConfig.currencyLabel} ${n.toFixed(2)}`;
 }
 ```
 
-Helpers: `getProduct(slug)` (finds a product or `undefined`),
-`DELIVERY_FEE` and `EXTRA_TOPPING_PRICE` (re-exported from
-`site.ts`).
+On the home page each fish card is a single link to its product page;
+hovering or focusing it shows `description` and `formatPrice(price)` over
+the photo. The cards on `/products` and the related cards on product pages
+show only the photo, name and plus button (no price).
 
-All money values — product price, delivery fee, topping price —
+Helpers: `getProduct(slug)` (finds a product or `undefined`),
+`getPublicProducts()`, `getFishProducts()`, `getNonFishProducts()`
+(fish-food + medicine + accessories, for the second home section),
+`getProductsByMainCategory(id)`, `getFishProductsBySubCategory(id)`,
+`getMainCategory(id)`, `isVisibleOnSite(product)` (hides `sample: true`
+items everywhere except the owner's preview), `DELIVERY_FEE` and
+`EXTRA_FISH_PRICE` (re-exported from `site.ts`). All catalogue lookups
+go through `isVisibleOnSite`, so samples never reach the live site,
+search, cart or checkout.
+
+All money values — product price, delivery fee, extra-fish price —
 are stored as plain amounts in Tk and formatted only at display time
 via `formatPrice()`, which adds the currency label and always shows
 two decimals (`120` becomes `Tk 120.00`).
@@ -81,25 +108,49 @@ two decimals (`120` becomes `Tk 120.00`).
 export interface Testimonial {
   quote: string;
   name: string;   // e.g. "Maya R."
-  note: string;   // e.g. "office lunch regular"
+  note: string;   // e.g. "first aquarium owner"
 }
 ```
 
-3 testimonials in `TESTIMONIALS` (see `content.md`).
+3 testimonials in `TESTIMONIALS` (see `content.md`). Shown one at a time
+on the home page by `CircularTestimonials`; the big circle shows the
+person's initials, worked out from `name` automatically (no extra field).
 
-### `JournalPost`
+### Blog posts — `content/blog/*.md`, read by `src/lib/blog.ts`
+
+One post = one `.md` file in `content/blog/`; the file name without
+`.md` is the slug and the web address (`/blog/<slug>`). Each file
+starts with a `---` block (`gray-matter` front matter), then the post
+text (`marked` turns it into HTML):
+
+```text
+---
+title: "Post title"          (required)
+date: 2026-01-05             (required; newest first)
+image: "/images/photo.jpg"   (optional)
+alt: "what the photo shows"  (optional)
+summary: "card text"         (optional; defaults to first paragraph)
+---
+
+Post text here. Blank line = new paragraph.
+```
 
 ```ts
-export interface JournalPost {
-  slug: string;
+export interface BlogPost {
+  slug: string;    // file name without .md
   title: string;
-  text: string;
-  image: string;
+  date: string;    // "2026-01-05"
+  image: string;   // "" when the post has no photo
   alt: string;
+  summary: string; // card text (summary line or first paragraph)
+  html: string;    // rendered body, own page only
 }
 ```
 
-3 posts in `JOURNAL` (see `content.md`).
+Currently 3 posts (see `content.md`). `getAllPosts()` (newest first),
+`getPostBySlug(slug)`, `getRecentPosts(n)`. A file missing a title,
+a date or any text is skipped with a build warning. Owner guide:
+`ADDING-BLOG-POSTS.md`.
 
 ## Site config — `src/lib/site.ts`
 
@@ -108,30 +159,32 @@ source of truth for everything that is not a product:
 
 | Field | Type | Current value |
 | --- | --- | --- |
-| `brandName` | string | "Verdant Bowl" |
-| `brandSlug` | string | "verdant-bowl" (drives storage keys) |
-| `tagline` | string | "Fresh Salads, Chopped Daily" |
+| `brandName` | string | "AquaZone" |
+| `brandSlug` | string | "aquazone" (drives storage keys) |
+| `tagline` | string | "Healthy Ornamental Fish, Delivered" (unused — the tab title uses `siteTitle`) |
 | `siteTitle` / `siteDescription` | string | page title / meta description |
-| `heroEyebrow` | string | "Salad bar · Open daily 10 am – 9 pm" |
-| `heroTitleBefore` / `heroTitleEm` / `heroTitleAfter` | string | "Fresh salads, " / "chopped to order" / ", every morning." |
+| `heroEyebrow` | string | "Ornamental fish · Delivery in Narayanganj" (unused — not rendered in the hero) |
+| `heroTitleBefore` / `heroTitleEm` / `heroTitleAfter` | string | "Healthy fish, " / "delivered with care" / "" (empty — the h1 is two lines) |
 | `heroIntro` | string | hero paragraph (see `content.md`) |
-| `heroBadge` | string | "Cut this morning" (unused since the hero photo was removed) |
+| `heroBadge` | string | "Packed with care" (unused since the hero photo was removed) |
 | `heroCaptionLabel` | string | "Today" (unused since the hero photo was removed) |
-| `heroProductSlug` | string | "rainbow-crunch-bowl" (unused since the hero photo was removed) |
-| `heroImage` / `heroImageAlt` | string | "/images/rainbow-crunch.jpg" + alt (unused since the hero photo was removed) |
-| `claims` | string[3] | the 3 claim card titles (card text lives in `src/app/page.tsx` — keep in sync) |
-| `ribbonText` | string | "FRESH  •  CHOPPED  •  DAILY  •  " |
+| `heroProductSlug` | string | "rainbow-guppy" (unused since the hero photo was removed) |
+| `heroImage` / `heroImageAlt` | string | "/images/guppy-rainbow.svg" + alt (unused since the hero photo was removed) |
+| `panelTitle` / `panelText` | string | heading and paragraph of the home-page split panel |
+| `panelBadge` | string | circular seal text ("HEALTHY FISH • CAREFULLY PACKED • ") |
+| `panelImage` / `panelImageAlt` | string | photo path and alt text for that panel (`/images/fish-tank.svg` + alt) |
+| `ribbonText` | string | "GUPPIES  •  MOLLIES  •  DELIVERY  •  " |
 | `aboutKicker` / `aboutTitle` / `aboutIntro` | string | about page copy |
-| `address` / `hours` / `hoursShort` / `pickupAddress` | string | "14 Market Lane" / "Open daily, 10 am – 9 pm" / "10 am – 9 pm" / "14 Market Lane" |
+| `address` / `hours` | string | "Narayanganj, Bangladesh" / "Contact us for delivery times" (shown in the footer, About and Contact) |
+| `hoursShort` / `pickupAddress` | string | "Delivery by arrangement" / "Narayanganj, Bangladesh" (unused — checkout is delivery only) |
 | `currencyLabel` | string | "Tk" |
 | `deliveryFee` | number | 120 (Tk 120; flat, every delivery order) |
-| `extraToppingPrice` | number | 0.75 (Tk 0.75) |
-| `orderPrefix` | string | "VB" |
+| `extraFishPrice` | number | 80 (Tk 80) |
+| `orderPrefix` | string | "AZ" |
 | `shopOwnerEmail` | string | "" (empty — not provided yet; do not invent one) |
 | `socialLinks` | `{ label, href }[]` | [] (none for this shop) |
 | `footerTagline` / `footerNote` | string | footer copy |
-| `newsletterTitle` / `newsletterText` | string | "The Sunday menu letter" + text |
-| `theme` | object | reference copy of the palette (live colours are the CSS variables in `globals.css`) |
+| `theme` | object | reference copy of the palette, including the split panel's `cocoa`, `cocoaLine`, `blush`, `blushDark`, the button `price` / `priceDark`, the footer's `footerInk`, `footerLink`, `footerRule` and the focus ring's `focus` / `focusDark` (live colours are the CSS variables in `globals.css`) |
 
 ## Cart — `src/lib/cart.tsx`
 
@@ -177,7 +230,7 @@ export interface CartLineDetail extends CartLine {
 
 ```ts
 export interface PlacedOrder {
-  orderNumber: string;   // e.g. "VB-…" — see below
+  orderNumber: string;   // e.g. "AZ-…" — see below
   placedAt: string;      // ISO 8601 timestamp, new Date().toISOString()
   name: string;          // delivery name (required at checkout)
   phone: string;         // required at checkout
@@ -204,10 +257,9 @@ the original. All values are JSON.
 
 | Key | Value stored |
 | --- | --- |
-| `verdant-bowl-cart-v1` | `CartLine[]` |
-| `verdant-bowl-orders-v1` | `PlacedOrder[]` (newest first) |
-| `verdant-bowl-contact-v1` | contact form messages |
-| `verdant-bowl-newsletter-v1` | newsletter signups |
+| `aquazone-cart-v1` | `CartLine[]` |
+| `aquazone-orders-v1` | `PlacedOrder[]` (newest first) |
+| `aquazone-contact-v1` | contact form messages |
 
 ## Validation rules
 

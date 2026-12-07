@@ -1,53 +1,43 @@
 import Link from "next/link";
+import FishDoodles from "@/components/FishDoodles";
 import ProductCard from "@/components/ProductCard";
-import { PRODUCTS, TESTIMONIALS, JOURNAL } from "@/lib/products";
+import { CircularTestimonials } from "@/components/CircularTestimonials";
+import { ArrowWindow } from "@/components/ArrowWindow";
+import {
+  getFishProducts,
+  getNonFishProducts,
+  TESTIMONIALS,
+} from "@/lib/products";
+import { getRecentPosts } from "@/lib/blog";
+import BlogCard from "@/components/BlogCard";
 import { siteConfig } from "@/lib/site";
-
-// Claim card supporting lines live here (see data-schema.md); titles come
-// from siteConfig.claims and must stay in sync with them.
-const claimCards = [
-  {
-    title: siteConfig.claims[0],
-    text: "Greens are washed three times and spun dry before we open.",
-  },
-  {
-    title: siteConfig.claims[1],
-    text: "Chopped on the board and tossed with dressing in front of you.",
-  },
-  {
-    title: siteConfig.claims[2],
-    text: "Each dressing is whisked in the kitchen that morning, never bottled.",
-  },
-];
 
 const taglines = [
   {
-    label: "Fresh ingredients",
+    label: "Healthy fish",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-        <path d="M2 21c0-3 1.85-5.36 5.08-6" />
+        <path d="M3 12c3-4 7-6 11-6 4 0 6 2 7 6-1 4-3 6-7 6-4 0-8-2-11-6Z" />
+        <path d="M8 12h.01" />
+        <path d="M21 12 3 12" />
       </svg>
     ),
   },
   {
-    label: "Chopped daily",
+    label: "Carefully packed",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="6" cy="6" r="3" />
-        <circle cx="6" cy="18" r="3" />
-        <line x1="20" y1="4" x2="8.12" y2="15.88" />
-        <line x1="14.47" y1="14.48" x2="20" y2="20" />
-        <line x1="8.12" y1="8.12" x2="12" y2="12" />
+        <path d="M12 3 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-4Z" />
+        <path d="m9 12 2 2 4-4" />
       </svg>
     ),
   },
   {
-    label: "Made in-house",
+    label: "Care tips included",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z" />
+        <path d="M8 8h8M8 12h6" />
       </svg>
     ),
   },
@@ -74,25 +64,40 @@ export default function HomePage() {
               ))}
             </div>
             <div className="hero-ctas">
-              <Link href="/products" className="btn">
-                See today&apos;s bowls
+              <Link href="/products" className="btn hero-order-btn">
+                Order from AquaZone
+                <ArrowWindow>
+                  <svg
+                    className="hero-order-arrow"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </ArrowWindow>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="ribbon">
-        <div className="ribbon-track">
-          {siteConfig.ribbonText}
-          {siteConfig.ribbonText}
-        </div>
-      </div>
+      <section className="ribbon">
+        <div className="ribbon-track">{siteConfig.ribbonText.repeat(32)}</div>
+      </section>
 
       <div className="wrap">
+        {/* RULE (owner): this home section shows Fish-category products only. */}
         <section className="block">
-          <div className="sec-head bowls-intro">
-            <span className="bowls-intro-icon" aria-hidden="true">
+          <div className="sec-head fish-intro">
+            <span className="fish-intro-icon" aria-hidden="true">
               <svg
                 width="28"
                 height="28"
@@ -103,131 +108,185 @@ export default function HomePage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d="M2.5 10.5h19a9.5 7 0 0 1-19 0Z" />
-                <path d="M11.5 10.5Q12 4.2 19.5 3.6Q18.8 9.8 11.5 10.5Z" />
-                <path d="M13.2 9.3 17.6 5.8" strokeWidth="1.3" />
+                <path d="M2.5 12c3-4.5 7-6.5 11-6.5 4 0 6.5 2.5 8 6.5-1.5 4-4 6.5-8 6.5-4 0-8-2-11-6.5Z" />
+                <circle cx="8" cy="11" r="1" fill="currentColor" stroke="none" />
+                <path d="M21.5 12 2.5 12" />
               </svg>
             </span>
             <p>
-              {PRODUCTS.length} bowls, chopped to order at the counter while you
-              watch.
+              {getFishProducts().length} fish available, packed carefully and
+              delivered to your door.
             </p>
             <p>
-              Greens are cut each morning and every dressing is whisked
-              in-house, never bottled.
+              Guppies, mollies and peaceful community fish, all chosen for
+              health and temperament.
             </p>
-            <p>
-              Calories and protein are printed on every card, so you know
-              exactly what is in the bowl.
-            </p>
-            <p>Most bowls are ready in about five minutes.</p>
             <Link href="/products" className="btn">
               See all products
             </Link>
           </div>
-          <div className="dish-grid">
-            {PRODUCTS.slice(0, 4).map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
+          <div className="fish-card-grid">
+            {getFishProducts()
+              .slice(0, 4)
+              .map((p) => (
+                <ProductCard key={p.slug} product={p} hoverReveal />
+              ))}
           </div>
         </section>
+      </div>
 
-        <section className="claims-sec">
-          <h2>Why Verdant Bowl</h2>
-          <div className="claim-cards">
-            {claimCards.map((c) => (
-              <div className="claim-card" key={c.title}>
-                <span className="tick">✓</span>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="block" id="how">
-          <div className="sec-head">
-            <p className="kicker">Why it works</p>
-            <h2>A bowl you can read at a glance</h2>
-            <p>
-              We print the calories and protein on every card. No bowl hides a
-              heavy dressing: the richest one adds 90 kcal.
-            </p>
-          </div>
-          <div className="facts">
-            <div className="fact">
-              <strong>390–540 kcal</strong>
-              <p>The full range across today&apos;s menu, dressing included.</p>
-            </div>
-            <div className="fact">
-              <strong>6 vegetables</strong>
-              <p>At least six different vegetables in every large bowl.</p>
-            </div>
-            <div className="fact">
-              <strong>0 bottled dressings</strong>
-              <p>Each dressing is whisked in the kitchen that morning.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="block">
-          <div className="farm-grid">
-            <div>
-              <img
-                src="/images/farm-basket.jpg"
-                alt="Hands holding a basket of just-picked carrots, tomatoes and peppers"
-                loading="lazy"
+      <section className="fish-panel" id="how">
+        <div className="fish-panel-copy">
+          <h2>{siteConfig.panelTitle}</h2>
+          <p>{siteConfig.panelText}</p>
+          <Link href="/products" className="btn btn-blush">
+            Order Now
+            <ArrowWindow><svg className="hero-order-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6"/></svg></ArrowWindow>
+          </Link>
+          <FishDoodles />
+        </div>
+        <div className="fish-panel-photo">
+          <img
+            src={siteConfig.panelImage}
+            alt={siteConfig.panelImageAlt}
+            loading="lazy"
+          />
+          <span className="fish-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="104" height="104">
+              <defs>
+                <path
+                  id="fishSealPath"
+                  d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
+                />
+              </defs>
+              <circle cx="60" cy="60" r="58" fill="var(--blush)" />
+              <circle
+                cx="60"
+                cy="60"
+                r="30"
+                fill="none"
+                stroke="var(--cocoa)"
+                strokeWidth="1"
               />
-            </div>
-            <div>
-              <h2>Our farms</h2>
-              <p>
-                Most of our vegetables travel less than 60 miles. The delivery
-                arrives before we open, and anything left at closing goes to
-                staff meals, not the bin.
-              </p>
-              <p>
-                Greens are washed three times and spun dry, so dressing clings
-                instead of pooling.
-              </p>
-            </div>
-          </div>
-        </section>
+              <text
+                fill="var(--cocoa)"
+                fontSize="10.5"
+                fontWeight="700"
+                letterSpacing="1.1"
+              >
+                <textPath href="#fishSealPath">
+                  {siteConfig.panelBadge}
+                </textPath>
+              </text>
+              <g
+                fill="none"
+                stroke="var(--cocoa)"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M42 65c8-9 20-14 34-14 7 0 13 1 18 4-6 10-14 16-24 18-12 2-22-1-28-8Z" />
+                <circle cx="55" cy="63" r="2" fill="var(--cocoa)" />
+                <path d="m94 55 10-7v14Z" />
+              </g>
+            </svg>
+          </span>
+        </div>
+      </section>
 
+      <div className="wrap">
+        {/* Same layout as the Fish section above, but RULE (owner): this
+            section shows only the other categories (Fish Food, Medicine,
+            Accessories) — never Fish products. */}
+        <section className="block">
+          <div className="sec-head fish-intro">
+            <span className="fish-intro-icon" aria-hidden="true">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 5h16v14H4z" />
+                <path d="M8 10h8M8 14h5" />
+              </svg>
+            </span>
+            <p>
+              {getNonFishProducts().length}{" "}
+              {getNonFishProducts().length === 1 ? "item" : "items"} available
+              in Fish Food, Medicine and Accessories, packed carefully and
+              delivered to your door.
+            </p>
+            <p>Food, treatments and everyday aquarium essentials.</p>
+            <Link href="/products" className="btn">
+              See all products
+            </Link>
+          </div>
+          {getNonFishProducts().length === 0 ? (
+            <p className="no-results" role="status">
+              No fish food, medicine or accessories yet — new items will appear
+              here soon.
+            </p>
+          ) : (
+            <div className="fish-card-grid">
+              {getNonFishProducts()
+                .slice(0, 4)
+                .map((p) => (
+                  <ProductCard key={p.slug} product={p} hoverReveal />
+                ))}
+            </div>
+          )}
+        </section>
+      </div>
+
+      <section className="fish-panel fish-panel--care">
+        <div className="fish-panel-photo">
+          <img
+            src="/images/aquarium-care.svg"
+            alt="A planted home aquarium with colourful guppies and mollies"
+            loading="lazy"
+          />
+        </div>
+        <div className="fish-panel-copy">
+          <h2>Our care promise</h2>
+          <p>
+            We keep guppies, mollies and community fish in clean, stable water.
+            Each fish is checked before it leaves us, so you get an active,
+            healthy fish.
+          </p>
+          <p>
+            Every order is packed with care and arrives with simple steps for
+            temperature, water and feeding in your first week.
+          </p>
+          <Link href="/products" className="btn btn-blush">
+            Order Now
+            <ArrowWindow><svg className="hero-order-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6"/></svg></ArrowWindow>
+          </Link>
+          <FishDoodles />
+        </div>
+      </section>
+
+      <div className="wrap">
         <section className="block" id="stories">
           <div className="sec-head">
             <p className="kicker">What people say</p>
-            <h2>Stories from the counter</h2>
+            <h2>Stories from our customers</h2>
           </div>
-          <div className="quotes">
-            {TESTIMONIALS.map((t) => (
-              <blockquote key={t.name}>
-                <div className="stars" aria-hidden="true">
-                  ★★★★★
-                </div>
-                <p>{t.quote}</p>
-                <footer>
-                  {t.name} · {t.note}
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+          <CircularTestimonials testimonials={TESTIMONIALS} />
         </section>
 
         <section className="block">
           <div className="sec-head">
             <p className="kicker">From the journal</p>
-            <h2>Notes from the chopping board</h2>
+            <h2>Notes from the aquarium</h2>
           </div>
           <div className="posts">
-            {JOURNAL.map((post) => (
-              <article className="post" key={post.slug}>
-                <img src={post.image} alt={post.alt} loading="lazy" />
-                <div className="post-body">
-                  <h3>{post.title}</h3>
-                  <p>{post.text}</p>
-                </div>
-              </article>
+            {getRecentPosts(3).map((post) => (
+              <BlogCard key={post.slug} post={post} />
             ))}
           </div>
         </section>

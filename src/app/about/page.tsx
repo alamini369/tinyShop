@@ -12,31 +12,30 @@ export default function AboutPage() {
       </div>
 
       <section className="block" style={{ paddingTop: "1rem" }}>
-        <div className="farm-grid">
+        <div className="care-grid">
           <div>
             <img
-              src="/images/farm-basket.jpg"
-              alt="Hands holding a basket of just-picked carrots, tomatoes and peppers"
+              src="/images/fish-tank.svg"
+              alt="A clean aquarium with healthy guppies and mollies"
             />
           </div>
           <div>
-            <h2>Our farms</h2>
+            <h2>Our care promise</h2>
             <p>
-              Most of our vegetables travel less than 60 miles. The delivery
-              arrives before we open, and anything left at closing goes to
-              staff meals, not the bin.
+              We keep guppies, mollies and other ornamental fish in clean,
+              stable water. Every fish is checked for activity and clear eyes
+              before it leaves us.
             </p>
             <p>
-              Greens are washed three times and spun dry, so dressing clings
-              instead of pooling.
+              Each order is packed in a sealed bag, cushioned in a box and sent
+              with simple steps for temperature, water and feeding.
             </p>
             <p>
-              Nothing on the counter is frozen. The only freezer in the
-              kitchen holds ice.
+              We only list fish that are eating well and settled in our tanks.
             </p>
             <p>
-              The Market Garden Bowl changes with the delivery, so it is never
-              the same twice in a week.
+              New arrivals change from week to week, so check the products page
+              for what is available today.
             </p>
           </div>
         </div>
@@ -45,56 +44,56 @@ export default function AboutPage() {
       <section className="block" style={{ paddingTop: 0 }}>
         <div className="sec-head">
           <p className="kicker">Why it works</p>
-          <h2>A bowl you can read at a glance</h2>
+          <h2>Details you can check at a glance</h2>
           <p>
-            We print the calories and protein on every card. No bowl hides a
-            heavy dressing: the richest one adds 90 kcal.
+            We list size, age and care notes for every fish. You know what you
+            are buying before you order.
           </p>
         </div>
         <div className="facts">
           <div className="fact">
-            <strong>390–540 kcal</strong>
-            <p>The full range across today&apos;s menu, dressing included.</p>
+            <strong>3–7 cm</strong>
+            <p>The size range across today&apos;s fish, listed on each page.</p>
           </div>
           <div className="fact">
-            <strong>6 vegetables</strong>
-            <p>At least six different vegetables in every large bowl.</p>
+            <strong>Care notes</strong>
+            <p>Water, temperature and food needs for every fish.</p>
           </div>
           <div className="fact">
-            <strong>0 bottled dressings</strong>
-            <p>Each dressing is whisked in the kitchen that morning.</p>
+            <strong>Safe packing</strong>
+            <p>Each order is sealed, boxed and cushioned for delivery.</p>
           </div>
         </div>
       </section>
 
       <section className="block" style={{ paddingTop: 0 }}>
-        <div className="farm-grid">
+        <div className="care-grid">
           <div>
-            <h2>From counter to bowl in three steps</h2>
+            <h2>From our tank to yours in three steps</h2>
             <p>
-              <strong>1. Pick a base.</strong> Chopped greens, warm grains, or
-              chilled sesame noodles. Half-and-half costs nothing extra.
+              <strong>1. Choose your fish.</strong> Pick a guppy, molly or
+              peaceful community fish from the products page.
             </p>
             <p>
-              <strong>2. Add your toppings.</strong> Six toppings are included
-              in the price. Extra toppings are{" "}
-              {formatPrice(siteConfig.extraToppingPrice)} each, cheese included.
+              <strong>2. We pack with care.</strong> Each fish is bagged, boxed
+              and sent with basic care notes. An extra fish is{" "}
+              {formatPrice(siteConfig.extraFishPrice)} when added to an
+              order.
             </p>
             <p>
-              <strong>3. We chop and toss.</strong> Your bowl is chopped on
-              the board and tossed with dressing in front of you. Ready in
-              about five minutes.
+              <strong>3. Settle it in.</strong> Float the bag, match the water
+              slowly and release your fish into a stable tank.
             </p>
             <p style={{ marginTop: "1.2rem" }}>
               <Link href="/products" className="btn">
-                See today&apos;s bowls
+                See today&apos;s fish
               </Link>
             </p>
           </div>
           <div>
             <img
-              src="/images/garden-crate.jpg"
-              alt="A wooden crate of harvested vegetables held up in a garden"
+              src="/images/aquarium-care.svg"
+              alt="A planted aquarium ready for new fish"
               loading="lazy"
             />
           </div>

@@ -132,7 +132,7 @@ export default function CheckoutPage() {
 
           <p style={{ marginTop: "1.2rem" }}>
             <Link href="/products" className="btn">
-              Order more bowls
+              Order more fish
             </Link>
           </p>
         </div>
@@ -149,7 +149,7 @@ export default function CheckoutPage() {
         </div>
         <p style={{ paddingBottom: "3rem" }}>
           <Link href="/products" className="btn">
-            See today&apos;s bowls
+            See today&apos;s fish
           </Link>
         </p>
       </div>

@@ -11,64 +11,64 @@
 
 export const siteConfig = {
   // Brand
-  brandName: "Verdant Bowl",
+  brandName: "AquaZone",
   // Lowercase, hyphenated, no spaces — used for localStorage keys, so a
   // second shop copied from this one does not share a cart with the first.
-  brandSlug: "verdant-bowl",
-  tagline: "Fresh Salads, Chopped Daily",
-  siteTitle: "Verdant Bowl — Fresh Salads, Chopped Daily",
+  brandSlug: "aquazone",
+  tagline: "Healthy Ornamental Fish, Delivered",
+  siteTitle: "AquaZone — Ornamental Fish & Aquarium Care",
   siteDescription:
-    "Greens cut before we open, bowls built at the counter while you watch, and dressings whisked in-house — never bottled. Ready in about five minutes.",
+    "Healthy guppies, mollies and other ornamental fish, packed carefully and delivered with simple care advice for your home aquarium.",
 
   // Hero (home page, top of the site)
-  heroEyebrow: "Salad bar · Open daily 10 am – 9 pm",
-  heroTitleBefore: "Fresh salads, ",
-  heroTitleEm: "chopped to order",
-  heroTitleAfter: ", every morning.",
+  heroEyebrow: "Ornamental fish · Delivery in Narayanganj",
+  heroTitleBefore: "Healthy fish, ",
+  heroTitleEm: "delivered with care",
+  heroTitleAfter: "",
   heroIntro:
-    "Greens cut before we open, bowls built at the counter while you watch, and dressings whisked in-house — never bottled. Ready in about five minutes.",
-  heroBadge: "Cut this morning",
+    "Choose guppies, mollies and other ornamental fish from a small local seller. Each fish is packed carefully for the journey, with simple care tips included.",
+  heroBadge: "Packed with care",
   heroCaptionLabel: "Today",
   // The product shown in the hero photo. Must match a `slug` in
   // src/lib/products.ts. Its name, price and photo come from there.
-  heroProductSlug: "rainbow-crunch-bowl",
-  heroImage: "/images/rainbow-crunch.jpg",
-  heroImageAlt:
-    "Rainbow Crunch Bowl from above — cherry tomatoes, purple cabbage, cucumber, carrot and yellow pepper in neat sections over chopped romaine",
-  // The three short claims shown as cards in the section right
-  // after the hero. The card titles and text live in
-  // src/app/page.tsx (`claims-sec`); keep this list in sync if
-  // you change them there.
-  claims: [
-    "Greens cut this morning",
-    "Ready in about five minutes",
-    "Dressings made in-house",
-  ],
-  // Text repeated in the diagonal ribbon under the hero.
-  ribbonText: "FRESH  •  CHOPPED  •  DAILY  •  ",
+  heroProductSlug: "rainbow-guppy",
+  heroImage: "/images/guppy-rainbow.svg",
+  heroImageAlt: "A bright orange and blue ornamental guppy in clear water",
+
+  // Split panel on the home page (the old "why it works" section).
+  // Wording and photo come from the owner's reference image.
+  panelTitle: "Healthy Fish For An Easy, Colourful Aquarium",
+  panelText:
+    "Pick your favourite guppies and mollies, get them home safely, and settle them into your tank with the simple care steps we send with every order.",
+  panelBadge: "HEALTHY FISH • CAREFULLY PACKED • ",
+  panelImage: "/images/fish-tank.svg",
+  panelImageAlt: "A clear home aquarium with colourful guppies and mollies",
+
+  // Text repeated in the straight ribbon under the hero.
+  ribbonText: "GUPPIES  •  MOLLIES  •  DELIVERY  •  ",
 
   // About page
-  aboutKicker: "About Verdant Bowl",
-  aboutTitle: "Picked yesterday, chopped today",
+  aboutKicker: "About AquaZone",
+  aboutTitle: "Small seller, healthy fish, careful packing",
   aboutIntro:
-    "A small salad bar. Greens cut each morning, bowls chopped to order, dressings made in-house.",
+    "A small ornamental-fish seller in Narayanganj. We keep guppies, mollies and other community fish, and pack each order for a safe trip home.",
 
   // Contact / visit
-  address: "14 Market Lane",
-  hours: "Open daily, 10 am – 9 pm",
-  hoursShort: "10 am – 9 pm",
+  address: "Narayanganj, Bangladesh",
+  hours: "Contact us for delivery times",
+  hoursShort: "Delivery by arrangement",
   // Where pickup orders are collected. Same as the shop address here.
-  pickupAddress: "14 Market Lane",
+  pickupAddress: "Narayanganj, Bangladesh",
 
   // Money
   currencyLabel: "Tk",
   // Flat delivery charge, in the currency above, on every delivery order.
   // There is no free-delivery threshold.
   deliveryFee: 120,
-  // Price of one extra topping, in the currency above.
-  extraToppingPrice: 0.75,
-  // Prefix for order numbers, e.g. VB-XXXXXX.
-  orderPrefix: "VB",
+  // Price of one extra fish, in the currency above.
+  extraFishPrice: 80,
+  // Prefix for order numbers, e.g. AZ-XXXXXX.
+  orderPrefix: "AZ",
 
   // Shop owner email — the address order emails are sent to.
   // It is intentionally empty: no shop-owner email was given, and no
@@ -90,28 +90,47 @@ export const siteConfig = {
 
   // Footer
   footerTagline:
-    "A small salad bar. Greens cut each morning, bowls chopped to order, dressings made in-house.",
-  footerNote: "Made fresh daily",
-  newsletterTitle: "The Sunday menu letter",
-  newsletterText:
-    "One email each Sunday: next week's Market Garden Bowl and one dressing recipe.",
+    "A small ornamental-fish seller in Narayanganj. Healthy guppies and mollies, packed carefully for delivery.",
+  footerNote: "Healthy fish, happy tanks",
 
   // Theme — reference copy of the palette. The live colours are the CSS
-  // variables in src/app/globals.css (:root, marked "Theme"). Change
-  // both together so they stay in sync.
+  // variables in src/app/globals.css (`:root`); change both together so
+  // they stay in sync. Keys are camelCase versions of the CSS names.
   theme: {
-    lime: "#eef7cf",
-    limeDeep: "#dcefb2",
-    limeLight: "#f4fade",
-    deepGreen: "#14401f",
-    greenDark: "#0c2c14",
-    greenInk: "#17351d",
-    orange: "#ff4b1e",
-    orangeDark: "#e23c12",
-    cream: "#fdf8ec",
-    paper: "#fffdf6",
-    leaf: "#7cbc54",
-    price: "#c9330d",
+    lime: "#dff3fb",
+    limeDeep: "#b9e3f5",
+    limeLight: "#eefaff",
+    green: "#0e4a66",
+    greenDark: "#073044",
+    greenInk: "#123c52",
+    greenSoft: "#2c607a",
+    greenBody: "#3d6275",
+    orange: "#f2782c",
+    orangeDark: "#d65e15",
+    cream: "#f5fbff",
+    paper: "#ffffff",
+    ink: "#223846",
+    inkSoft: "#4c6472",
+    line: "#d4e8f1",
+    pink: "#fbe3e0",
+    cocoa: "#123247",
+    cocoaLine: "#4c7688",
+    footerInk: "#d6e6ef",
+    footerLink: "#7fd0e2",
+    footerRule: "#ffffff1f",
+    blush: "#f0a9bb",
+    blushDark: "#dc879f",
+    teal: "#0d3f3c",
+    tealLine: "#4e8279",
+    yellow: "#fdf0c2",
+    mint: "#dff2d8",
+    sky: "#dfeef7",
+    leaf: "#4dadc7",
+    price: "#c24116",
+    priceDark: "#9c3210",
+    eyebrow: "#b23408",
+    focus: "#0e4a66",
+    focusDark: "#f5fbff",
   },
 };
 
@@ -124,7 +143,6 @@ export const storageKeys = {
   cart: `${siteConfig.brandSlug}-cart-v1`,
   orders: `${siteConfig.brandSlug}-orders-v1`,
   contact: `${siteConfig.brandSlug}-contact-v1`,
-  newsletter: `${siteConfig.brandSlug}-newsletter-v1`,
 } as const;
 
 // The shop-owner email, re-exported here for convenience. Edit it in

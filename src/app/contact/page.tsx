@@ -33,7 +33,7 @@ export default function ContactPage() {
     <div className="wrap">
       <div className="page-head">
         <p className="kicker">Contact</p>
-        <h1>Talk to us at the counter</h1>
+        <h1>Talk to us about your aquarium</h1>
         <p>
           Visit us at {siteConfig.address}, {siteConfig.hours.toLowerCase()}{" "}
           — or send a message here. Messages are saved on this device only;
@@ -47,7 +47,7 @@ export default function ContactPage() {
           <p>
             Thank you, {name || "friend"}. Your message is saved on this
             device. Because this app has no backend, it has not been sent
-            anywhere — please also ask at the counter if it is urgent.
+            anywhere — please also contact us directly if it is urgent.
           </p>
           <p style={{ marginTop: "1rem" }}>
             <button

@@ -17,7 +17,7 @@ export default function CartPage() {
         </div>
         <p style={{ paddingBottom: "3rem" }}>
           <Link href="/products" className="btn">
-            See today&apos;s bowls
+            See today&apos;s fish
           </Link>
         </p>
       </div>
@@ -46,7 +46,15 @@ export default function CartPage() {
               </h3>
               <p>{formatPrice(line.product.price)} each</p>
               <p className="nutri">
-                {line.product.calories} kcal · {line.product.protein} g protein
+                {[
+                  line.product.size != null
+                    ? `${line.product.size} cm`
+                    : line.product.sizeLabel,
+                  line.product.age,
+                  line.product.tag,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </p>
               <span className="qty-stepper" style={{ marginTop: ".5rem" }}>
                 <button

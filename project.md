@@ -1,64 +1,84 @@
-# Verdant Bowl — Project
+# AquaZone — Project
 
-A no-backend ecommerce shop for a small salad bar, built with Next.js
+A no-backend ecommerce shop for an ornamental-fish seller, built with Next.js
 (App Router, TypeScript). It is also a reusable template: the same
 codebase can become another shop by editing two files.
 
 ## What it is
 
-- **Shop:** Verdant Bowl — fresh salads, chopped daily.
-- **Origin:** built from an exported static site inspired by a salad
-  template the owner liked. No wording, images, logo or code was
-  copied from that template.
+- **Shop:** AquaZone — guppies, mollies and other ornamental fish, plus
+  Fish Food, Medicine and Accessories categories. The non-fish categories
+  currently contain only preview-only `sample: true` example items (hidden
+  on the live site) until the owner adds real products.
+- **Origin:** built from a previous food-shop template and rebranded
+  for this fish seller. No wording, images, logo or code was
+  copied from any outside template.
 - **Stack:** Next.js 16.4.6, React 19.3.1, TypeScript 5.5.4, plain
-  CSS (no framework). No backend, no database, no accounts.
+  CSS (no framework), plus `framer-motion` and `react-icons` (home
+  testimonials) and `gray-matter` + `marked` (blog `.md` files). No
+  backend, no database, no accounts.
 - **Data:** everything is local. Products, copy and config live in
   TypeScript files in `src/lib/`; the cart, orders and messages are
   saved in the browser's localStorage.
-- **Pages:** 13 pages pre-rendered at build time (7 top-level pages
-  plus 6 product pages); with the generated 404 and error pages that is
-  15 routes in all (see `architecture.md`).
+- **Pages:** 20 pages pre-rendered at build time (11 top-level pages,
+  6 product pages, 3 blog post pages); with the generated 404 and
+  error pages that is 22 routes in all (see `architecture.md`). Blog
+  post pages grow by one per `.md` file in `content/blog/`. The 11 top-level pages are:
+  home, products, the four category pages (`/fish`, `/fish-food`,
+  `/medicine`, `/accessories`), cart, checkout, about, blog and contact.
 
 ## Features
 
-- Home page: lime hero (70% of screen height, centred copy), straight
-  scrolling-text ribbon straddling the hero/next-section seam, menu
-  preview, 3 claim cards ("Why Verdant Bowl"), how-it-works, farm
-  section, testimonials, journal preview.
-- Menu: 6 bowls with live search, category filters (Greens / Grains /
-  Noodles) and sorting (featured, price low→high, price high→low,
-  calories low→high, protein high→low).
-- Product pages: ingredients, calories, protein, price, quantity,
-  add to cart, related bowls.
-- Cart: add-to-cart everywhere, header cart icon with count, cart
+- Home page: blue hero (80% of screen height, centred copy) with the
+  navbar sitting on the hero gradient on desktop, straight scrolling-text
+  ribbon as its own section between hero and fish, a Fish-only preview
+  section (first four Fish-category products; hovering a card shows its
+  description and price and the whole card links to the product page), a
+  dark/photo split aquarium panel, a second preview section in the same
+  style showing only Fish Food / Medicine / Accessories (max four), a care
+  panel, testimonials and a journal preview. The former "After Order
+  Confirmation" home section and its `HowSteps` component were removed.
+- Categories: four own pages — `/fish` (grouped under Guppies, Mollies and
+  Community fish), `/fish-food`, `/medicine`, `/accessories` — sharing the
+  `CategoryPage` component. The `/products` page lists every category in
+  grouped sections with "Jump to" anchors, live search (matches name,
+  search keywords and category label) and sorting (featured, price
+  low→high, price high→low, size small→large for fish groups only).
+- Product pages: works for all four categories — price, description,
+  size/sizeLabel, age (fish), tag, quantity, add to cart, related products
+  (same main category first). Fish show "Care notes"; other categories
+  show "Details". All catalogue helpers filter out `sample: true` items
+  on the live site (`isVisibleOnSite()`), and sample product pages 404
+  there, while samples show in the owner's `npm run dev` preview.
+- Cart: add to cart from a product page, header cart icon with count, cart
   sidebar (drawer) with quantities, remove, subtotal, flat Tk 120
-  delivery, total. Re-adding the same bowl increases its quantity.
+  delivery, total. Re-adding the same item increases its quantity.
   `/cart` is a fallback page with the same behaviour.
 - Checkout (delivery only): name, delivery address and phone — all
   required. Placing an order saves it in the browser and shows an
-  order number (e.g. `VB-…`). No payment is taken.
+  order number (e.g. `AZ-…`). No payment is taken.
 - Order email: if `shopOwnerEmail` is set in `src/lib/site.ts`,
   checkout shows an "Email order to the shop" button that opens the
   visitor's own email app with a pre-filled order (mailto). If it is
   not set, checkout shows copyable order text instead.
-- About, blog (3 journal notes), contact (form saved in the browser
-  only), footer newsletter signup (saved in the browser only).
+- About, blog (one `.md` file per post in `content/blog/`, each with
+  its own page; see `ADDING-BLOG-POSTS.md`), contact (form saved in
+  the browser only).
 
 ## Money — Tk
 
-- Every price is shown in **Tk**. The numbers were only relabelled,
-  not converted: bowls are Tk 10.95–13.25 (the old dollar numbers).
-  Real Tk prices are still needed — see `plan.md`.
+- Every price is shown in **Tk**. These are **sample prices** for the fish
+  placeholder products; replace them with real prices when known.
 - Money is stored as **plain amounts in Tk**, not as whole
   hundredths: Tk 11.50 is stored as `11.5`, the Tk 120 delivery fee as
-  `120`, a Tk 0.75 topping as `0.75`. Every money value is only
+  `120`, a Tk 80 extra fish as `80`. Every money value is only
   formatted for display via `formatPrice()`, which adds the currency
   label and always shows two decimals (`11.5` becomes `Tk 11.50`,
   `120` becomes `Tk 120.00`).
 - Delivery is a **flat Tk 120** on every delivery order, no
-  free-delivery threshold. Extra topping: Tk 0.75.
-- Example: 1 × Rainbow Crunch Bowl = Tk 11.50 (`11.5`) + Tk 120 (`120`)
-  = Tk 131.50 (`131.5`).
+  free-delivery threshold. Extra fish: Tk 80.
+- Example: 1 × Rainbow Guppy = Tk 180.00 (`180`) + Tk 120 (`120`)
+  = Tk 300.00 (`300`).
 
 ## Run it
 
@@ -70,7 +90,7 @@ selects it automatically.
 nvm use          # reads .nvmrc → Node 24 (skip if already on Node 20.9+)
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build (15 pre-rendered routes)
+npm run build    # production build (22 pre-rendered routes today)
 npm start        # serve the production build
 ```
 
@@ -83,21 +103,28 @@ build does not warn about a `package-lock.json` in a parent folder.
 ## Project layout
 
 ```
-src/app/            Routes: page.tsx, products/, products/[slug]/, cart/,
-                    checkout/, about/, blog/, contact/, layout.tsx,
-                    globals.css (all styling, theme variables)
+src/app/            Routes: page.tsx, products/, products/[slug]/, fish/,
+                    fish-food/, medicine/, accessories/, cart/, checkout/,
+                    about/, blog/, contact/, layout.tsx, globals.css
+                    (all styling, theme variables)
 src/components/     Header, Footer, ProductCard, ProductDetail,
-                    CartButton, CartDrawer
+                    CategoryPage, ArrowWindow, CartButton, CartDrawer,
+                    FishDoodles
 src/lib/site.ts     THE config file — brand, hero, contact, money,
                     owner email, theme reference (edit this to rebrand)
 src/lib/products.ts Catalogue — products, categories, testimonials,
-                    journal posts, price formatting
+                    price formatting
+src/lib/blog.ts     Blog posts — reads `content/blog/*.md` files
+content/blog/       Blog posts, one `.md` file per post (see
+                    ADDING-BLOG-POSTS.md)
 src/lib/shop.ts     Thin re-export from site.ts (do not set the
                     email here)
 src/lib/cart.tsx    Cart state (React context + localStorage),
                     PlacedOrder type, saveOrder()
-public/images/      All 10 photos, local — no external hotlinks
+public/images/      All local images, including simple SVG fish placeholders
 CUSTOMIZE.md        Step-by-step reuse guide for another business
+ADDING-PRODUCTS.md  Owner guide: add unlimited products (copy a block,
+                    photo in public/images/, rebuild)
 architecture.md     How the app is put together
 data-schema.md      Every data type and storage key
 testing.md          How to verify the shop
@@ -116,9 +143,12 @@ from this template never share a cart.
 
 ## Known open items
 
-1. **Real Tk prices** — two ready menus were prepared (straight FX
-   conversion, and market-based Dhaka prices); the owner has not
-   picked one yet, and no prices were changed.
+1. **Real fish details and prices** — images, prices and care notes are
+   placeholder/sample content and need the owner's real information.
+   Fish Food, Medicine and Accessories still need real products, photos
+   and prices; today they have only `sample: true` examples (visible in
+   the owner's preview, hidden on the live site). See
+   `ADDING-PRODUCTS.md` for the add-a-product steps.
 2. **Shop-owner email** — `shopOwnerEmail` in `src/lib/site.ts` is
    still empty, so the email-order button is not active yet.
 3. **No automated tests** — verification is build + smoke tests +

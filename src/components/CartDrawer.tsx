@@ -49,7 +49,14 @@ export default function CartDrawer() {
             onClick={closeCart}
             aria-label="Close cart"
           >
-            ✕
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M3 3l12 12M15 3L3 15"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
           </button>
         </div>
 
@@ -57,7 +64,7 @@ export default function CartDrawer() {
           <div className="cart-drawer-empty">
             <p>Your cart is empty.</p>
             <Link href="/products" className="btn" onClick={closeCart}>
-              See today&apos;s bowls
+              See today&apos;s fish
             </Link>
           </div>
         ) : (

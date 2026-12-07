@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eefaff"/><stop offset="1" stop-color="#bfe8f4"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <path d="M0 355q80-30 160 0t160 0 160 0 160 0v45H0Z" fill="#9dd2c5" opacity=".8"/>
+  <g fill="none" stroke="#3f9b7f" stroke-width="12" stroke-linecap="round" opacity=".8"><path d="M70 355q35-110 5-180M120 355q-15-100 30-165M520 355q-30-110 0-180M575 355q15-95-30-165"/></g>
+  <g transform="translate(250 180)"><path d="M-35 0q-50-34-70-60 8 34 0 60-8 26 0 60 20-26 70-60Z" fill="#4aa8e8"/><ellipse rx="84" ry="48" fill="#ff8a3d"/><circle cx="54" cy="-10" r="8" fill="#0d3b55"/><circle cx="57" cy="-13" r="3" fill="#fff"/></g>
+  <g transform="translate(410 245)"><path d="M-30 0q-45-30-62-54 7 30 0 54-7 24 0 54 17-24 62-54Z" fill="#8f6fe8"/><ellipse rx="74" ry="42" fill="#4fd1c5"/><circle cx="48" cy="-8" r="7" fill="#0d3b55"/></g>
+  <g transform="translate(170 285)"><path d="M-26 0q-40-28-56-50 6 28 0 50-6 22 0 50 16-22 56-50Z" fill="#0d2430"/><ellipse rx="66" ry="38" fill="#2b3d47"/><circle cx="42" cy="-8" r="7" fill="#f6c945"/></g>
+  <circle cx="80" cy="80" r="9" fill="#fff" opacity=".7"/><circle cx="560" cy="110" r="6" fill="#fff" opacity=".6"/>
+</svg>

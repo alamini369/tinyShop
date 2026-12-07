@@ -1,167 +1,304 @@
 import { siteConfig } from "./site";
 
-export type Category = "greens" | "grains" | "noodles";
+/* ------------------------------------------------------------------ */
+/*  HOW TO ADD A PRODUCT (owner guide: ADDING-PRODUCTS.md)            */
+/*  1. Put the photo in public/images/ (e.g. my-photo.jpg)            */
+/*  2. Copy one block below, paste it before the closing ];           */
+/*  3. Change the lines shown, keep the commas. That's it.            */
+/*                                                                    */
+/*  "sample: true" marks an example item that is NOT for sale yet.    */
+/*  It shows only on the owner's own computer (preview) — never on    */
+/*  the live public site. Remove the line once you add a real item.   */
+/* ------------------------------------------------------------------ */
+
+/** Main categories — each has its own page (/fish, /fish-food, …). */
+export type MainCategory = "fish" | "fish-food" | "medicine" | "accessories";
+
+/** Sub-categories inside Fish only. Food/medicine/accessories items
+ *  leave `subCategory` empty (omitted). */
+export type FishSubCategory = "guppies" | "mollies" | "community";
 
 export interface Product {
   slug: string;
   name: string;
   price: number;
-  calories: number;
-  protein: number;
-  tag: string;
-  category: Category;
+  /** Main category page this product belongs to. */
+  mainCategory: MainCategory;
+  /** Fish only, optional otherwise: "guppies" | "mollies" | "community". */
+  subCategory?: FishSubCategory;
+  /** Display label, e.g. "Guppies", "Fish food", "Medicine". */
   categoryLabel: string;
+  /** Fish: size in cm. Food: pack size/weight text. Medicine: "no size".
+   *  Accessories: size/compatibility text. */
+  size?: number;
+  sizeLabel?: string;
+  /** Fish: "Adult" etc. Optional for the other categories. */
+  age?: string;
+  /** Short badge, e.g. "Colourful", "For guppies". */
+  tag: string;
   description: string;
-  ingredients: string[];
+  /** Fish: care notes. Others: key details (dose, weight, fit, …). */
+  care: string[];
   image: string;
   alt: string;
   searchText: string;
+  /** Example items only — shown in preview, hidden on the live site. */
+  sample?: boolean;
 }
 
-export const CATEGORIES: { id: Category | "all"; label: string }[] = [
-  { id: "all", label: "All bowls" },
-  { id: "greens", label: "Greens" },
-  { id: "grains", label: "Grains" },
-  { id: "noodles", label: "Noodles" },
+export interface MainCategoryInfo {
+  id: MainCategory;
+  label: string;
+  /** Address of the category's own page. */
+  href: string;
+  /** Short line on the category page and on the Products page. */
+  blurb: string;
+}
+
+export const MAIN_CATEGORIES: MainCategoryInfo[] = [
+  {
+    id: "fish",
+    label: "Fish",
+    href: "/fish",
+    blurb:
+      "Guppies, mollies and peaceful community fish, packed carefully and delivered to your door.",
+  },
+  {
+    id: "fish-food",
+    label: "Fish Food",
+    href: "/fish-food",
+    blurb:
+      "Everyday flakes and pellets for guppies, mollies and community fish.",
+  },
+  {
+    id: "medicine",
+    label: "Medicine",
+    href: "/medicine",
+    blurb:
+      "Aquarium treatments and water-care essentials for healthy tanks.",
+  },
+  {
+    id: "accessories",
+    label: "Accessories",
+    href: "/accessories",
+    blurb:
+      "Tanks, filters and everyday aquarium accessories.",
+  },
+];
+
+export interface FishSubCategoryInfo {
+  id: FishSubCategory;
+  label: string;
+}
+
+export const FISH_SUB_CATEGORIES: FishSubCategoryInfo[] = [
+  { id: "guppies", label: "Guppies" },
+  { id: "mollies", label: "Mollies" },
+  { id: "community", label: "Community fish" },
+];
+
+/** Backwards-compatible name used by /products filters. */
+export type Category = FishSubCategory;
+
+export const CATEGORIES: { id: FishSubCategory | "all"; label: string }[] = [
+  { id: "all", label: "All fish" },
+  ...FISH_SUB_CATEGORIES.map((s) => ({ id: s.id, label: s.label })),
 ];
 
 export const PRODUCTS: Product[] = [
   {
-    slug: "rainbow-crunch-bowl",
-    name: "Rainbow Crunch Bowl",
-    price: 11.5,
-    calories: 420,
-    protein: 9,
-    tag: "Vegan",
-    category: "greens",
-    categoryLabel: "Greens",
+    slug: "rainbow-guppy",
+    name: "Rainbow Guppy",
+    price: 180,
+    mainCategory: "fish",
+    subCategory: "guppies",
+    categoryLabel: "Guppies",
+    size: 4,
+    age: "Adult",
+    tag: "Colourful",
     description:
-      "Purple cabbage, carrot, cherry tomato, cucumber and basil over chopped romaine.",
-    ingredients: [
-      "Purple cabbage",
-      "Carrot",
-      "Cherry tomato",
-      "Cucumber",
-      "Basil",
-      "Chopped romaine",
+      "Bright mixed-colour guppy with an active, friendly temperament. Good for a planted community tank.",
+    care: [
+      "24–27°C water",
+      "Slightly hard water",
+      "Peaceful community fish",
+      "Flake or micro pellets",
     ],
-    image: "/images/rainbow-crunch.jpg",
-    alt: "Rainbow Crunch Bowl from above — cherry tomatoes, purple cabbage, cucumber, carrot and yellow pepper in neat sections over chopped romaine",
-    searchText:
-      "rainbow crunch bowl cabbage carrot tomato cucumber basil",
+    image: "/images/guppy-rainbow.svg",
+    alt: "Illustration of a bright orange and blue ornamental guppy in clear water",
+    searchText: "rainbow guppy colourful orange blue fish",
   },
   {
-    slug: "golden-grain-bowl",
-    name: "Golden Grain Bowl",
-    price: 12.75,
-    calories: 540,
-    protein: 16,
-    tag: "Filling",
-    category: "grains",
-    categoryLabel: "Grains",
+    slug: "neon-guppy",
+    name: "Neon Guppy",
+    price: 200,
+    mainCategory: "fish",
+    subCategory: "guppies",
+    categoryLabel: "Guppies",
+    size: 4,
+    age: "Adult",
+    tag: "Live bearer",
     description:
-      "Quinoa, roasted chickpeas, avocado, spinach and shredded carrot with lemon tahini.",
-    ingredients: [
-      "Quinoa",
-      "Roasted chickpeas",
-      "Avocado",
-      "Spinach",
-      "Shredded carrot",
-      "Lemon tahini",
+      "Neon green and purple guppy, lively and easy to keep. A good choice for a first aquarium.",
+    care: [
+      "24–27°C water",
+      "Slightly hard water",
+      "Keep in small groups",
+      "Flake or micro pellets",
     ],
-    image: "/images/golden-grain.jpg",
-    alt: "Golden Grain Bowl with quinoa, chickpeas, avocado and greens",
-    searchText: "golden grain bowl quinoa chickpea avocado spinach carrot",
+    image: "/images/guppy-neon.svg",
+    alt: "Illustration of a neon green and purple ornamental guppy",
+    searchText: "neon guppy green purple live bearer fish",
   },
   {
-    slug: "charred-chicken-caesar",
-    name: "Charred Chicken Caesar",
-    price: 13.25,
-    calories: 480,
-    protein: 32,
-    tag: "High protein",
-    category: "greens",
-    categoryLabel: "Greens",
+    slug: "black-molly",
+    name: "Black Molly",
+    price: 260,
+    mainCategory: "fish",
+    subCategory: "mollies",
+    categoryLabel: "Mollies",
+    size: 7,
+    age: "Adult",
+    tag: "Hardy",
     description:
-      "Romaine, grilled chicken, sourdough croutons and shaved parmesan in a yogurt Caesar dressing.",
-    ingredients: [
-      "Romaine",
-      "Grilled chicken",
-      "Sourdough croutons",
-      "Shaved parmesan",
-      "Yogurt Caesar dressing",
+      "Glossy black molly that suits a peaceful community tank and is known for being hardy.",
+    care: [
+      "24–28°C water",
+      "Hard water preferred",
+      "Peaceful community fish",
+      "Flake, pellet or algae wafers",
     ],
-    image: "/images/charred-chicken-caesar.jpg",
-    alt: "Charred Chicken Caesar with sliced grilled chicken and croutons",
-    searchText: "charred chicken caesar romaine parmesan croutons",
+    image: "/images/molly-black.svg",
+    alt: "Illustration of a glossy black molly fish",
+    searchText: "black molly hardy dark fish",
   },
   {
-    slug: "sesame-noodle-toss",
-    name: "Sesame Noodle Toss",
-    price: 11.95,
-    calories: 510,
-    protein: 13,
-    tag: "Served cold",
-    category: "noodles",
-    categoryLabel: "Noodles",
+    slug: "silver-molly",
+    name: "Silver Molly",
+    price: 250,
+    mainCategory: "fish",
+    subCategory: "mollies",
+    categoryLabel: "Mollies",
+    size: 7,
+    age: "Adult",
+    tag: "Peaceful",
     description:
-      "Chilled wheat noodles, bell pepper, carrot, cucumber and scallion in a sesame-lime dressing.",
-    ingredients: [
-      "Chilled wheat noodles",
-      "Bell pepper",
-      "Carrot",
-      "Cucumber",
-      "Scallion",
-      "Sesame-lime dressing",
+      "Silver molly with pale fins. A calm, active fish that does well in groups.",
+    care: [
+      "24–28°C water",
+      "Hard water preferred",
+      "Keep with peaceful fish",
+      "Flake, pellet or algae wafers",
     ],
-    image: "/images/sesame-noodle.jpg",
-    alt: "Sesame Noodle Toss with peppers, carrot and cucumber",
-    searchText: "sesame noodle toss noodles pepper carrot cucumber scallion",
+    image: "/images/molly-silver.svg",
+    alt: "Illustration of a silver molly with pale fins",
+    searchText: "silver molly pale fins peaceful fish",
   },
   {
-    slug: "market-garden-bowl",
-    name: "Market Garden Bowl",
-    price: 10.95,
-    calories: 390,
-    protein: 8,
-    tag: "Changes daily",
-    category: "greens",
-    categoryLabel: "Greens",
+    slug: "neon-tetra",
+    name: "Neon Tetra",
+    price: 120,
+    mainCategory: "fish",
+    subCategory: "community",
+    categoryLabel: "Community fish",
+    size: 3,
+    age: "Adult",
+    tag: "Schooling",
     description:
-      "Whatever arrived this morning: today it is tomato, cucumber, sweet pepper, herbs and young greens.",
-    ingredients: [
-      "Tomato",
-      "Cucumber",
-      "Sweet pepper",
-      "Herbs",
-      "Young greens",
+      "Small schooling fish with a blue and red stripe. Best kept in a group in a planted tank.",
+    care: [
+      "22–26°C water",
+      "Soft to medium water",
+      "Keep at least six together",
+      "Fine flake or micro pellets",
     ],
-    image: "/images/market-garden.jpg",
-    alt: "Market Garden Bowl with tomatoes, cucumber and leafy greens",
-    searchText: "market garden bowl tomato cucumber pepper herbs greens",
+    image: "/images/tetra-neon.svg",
+    alt: "Illustration of three small neon tetra fish with blue and red stripes",
+    searchText: "neon tetra schooling blue red small fish",
   },
   {
-    slug: "avocado-green-bowl",
-    name: "Avocado Green Bowl",
-    price: 12.25,
-    calories: 450,
-    protein: 11,
-    tag: "Vegan",
-    category: "greens",
-    categoryLabel: "Greens",
+    slug: "orange-platy",
+    name: "Orange Platy",
+    price: 160,
+    mainCategory: "fish",
+    subCategory: "community",
+    categoryLabel: "Community fish",
+    size: 5,
+    age: "Adult",
+    tag: "Live bearer",
     description:
-      "Spinach, fanned avocado, chia and hemp seeds, mint and a green herb dressing.",
-    ingredients: [
-      "Spinach",
-      "Fanned avocado",
-      "Chia seeds",
-      "Hemp seeds",
-      "Mint",
-      "Green herb dressing",
+      "Bright orange platy, peaceful and easy to keep with guppies and mollies.",
+    care: [
+      "23–27°C water",
+      "Medium hard water",
+      "Peaceful community fish",
+      "Flake or micro pellets",
     ],
-    image: "/images/avocado-green.webp",
-    alt: "Avocado Green Bowl with fanned avocado, spinach and seeds",
-    searchText: "avocado green bowl spinach avocado seeds mint chia",
+    image: "/images/platy-orange.svg",
+    alt: "Illustration of a bright orange platy fish",
+    searchText: "orange platy live bearer peaceful fish",
+  },
+  /* ------------------------------------------------ example items */
+  /* These three are samples so you can see the new pages. Remove     */
+  /* "sample: true" or delete each block once you add a real product. */
+  {
+    slug: "example-fish-food",
+    name: "Sample — Tropical Flake Food",
+    price: 250,
+    mainCategory: "fish-food",
+    categoryLabel: "Fish food",
+    sizeLabel: "50 g pack",
+    tag: "For guppies & mollies",
+    description:
+      "Sample item: everyday flake food for guppies, mollies and other community fish. Replace with your real food product, price and photo.",
+    care: [
+      "Small pinch, twice a day",
+      "Remove any uneaten food after a few minutes",
+      "Keep the pack sealed and dry",
+    ],
+    image: "/images/guppy-rainbow.svg",
+    alt: "Sample placeholder image for fish food",
+    searchText: "sample example fish food flake tropical",
+    sample: true,
+  },
+  {
+    slug: "example-medicine",
+    name: "Sample — Water Conditioner",
+    price: 320,
+    mainCategory: "medicine",
+    categoryLabel: "Medicine",
+    tag: "Water care",
+    description:
+      "Sample item: a water conditioner for new tank water. Replace with your real treatment product, price and photo.",
+    care: [
+      "Use the dose on the bottle label",
+      "Add with each water change",
+      "Keep out of reach of children",
+    ],
+    image: "/images/aquarium-care.svg",
+    alt: "Sample placeholder image for aquarium medicine",
+    searchText: "sample example medicine water conditioner treatment",
+    sample: true,
+  },
+  {
+    slug: "example-accessory",
+    name: "Sample — Small Aquarium Filter",
+    price: 1450,
+    mainCategory: "accessories",
+    categoryLabel: "Accessories",
+    sizeLabel: "For small tanks",
+    tag: "Everyday gear",
+    description:
+      "Sample item: a small filter for a home aquarium. Replace with your real accessory, price and photo.",
+    care: [
+      "Rinse the filter media in tank water only",
+      "Check the flow every month",
+      "Keep spare media to hand",
+    ],
+    image: "/images/fish-tank.svg",
+    alt: "Sample placeholder image for an aquarium accessory",
+    searchText: "sample example accessories filter small tank",
+    sample: true,
   },
 ];
 
@@ -169,18 +306,68 @@ export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
 
+/**
+ * Items shown on the public site. `sample: true` items are examples
+ * for preview only — they never appear on the live public site, but
+ * they do show when previewing on your own computer. Add a real
+ * product without `sample: true` and it appears everywhere.
+ */
+export function isVisibleOnSite(product: Product): boolean {
+  return !product.sample || process.env.NODE_ENV !== "production";
+}
+
+/** Products shown on the public site (excludes preview-only samples). */
+export function getPublicProducts(): Product[] {
+  return PRODUCTS.filter(isVisibleOnSite);
+}
+
+/** All fish-category products (used by the home page and /fish). */
+export function getFishProducts(): Product[] {
+  return PRODUCTS.filter(
+    (p) => p.mainCategory === "fish" && isVisibleOnSite(p),
+  );
+}
+
+/** All non-fish products (fish-food, medicine, accessories) — shown in
+ *  the second home-page product section next to the Fish-only section. */
+export function getNonFishProducts(): Product[] {
+  return PRODUCTS.filter(
+    (p) => p.mainCategory !== "fish" && isVisibleOnSite(p),
+  );
+}
+
+/** Products of one main category, in catalogue order. */
+export function getProductsByMainCategory(id: MainCategory): Product[] {
+  return PRODUCTS.filter(
+    (p) => p.mainCategory === id && isVisibleOnSite(p),
+  );
+}
+
+/** Fish products of one sub-category (guppies / mollies / community). */
+export function getFishProductsBySubCategory(id: FishSubCategory): Product[] {
+  return PRODUCTS.filter(
+    (p) =>
+      p.mainCategory === "fish" &&
+      p.subCategory === id &&
+      isVisibleOnSite(p),
+  );
+}
+
+/** The main-category info for a product (for breadcrumbs/labels). */
+export function getMainCategory(id: MainCategory): MainCategoryInfo {
+  return MAIN_CATEGORIES.find((c) => c.id === id) ?? MAIN_CATEGORIES[0];
+}
+
 export function formatPrice(n: number): string {
   // Prices are shown in the currency from src/lib/site.ts.
-  // The numbers are unchanged from the original site — 11.50 is now
-  // shown in the currency from src/lib/site.ts, with no FX conversion.
-  // Edit real prices in PRODUCTS above.
+  // These are sample prices only — replace them with real ones later.
   return `${siteConfig.currencyLabel} ${n.toFixed(2)}`;
 }
 
 // Flat delivery charge, in the currency from src/lib/site.ts, on every
 // delivery order. There is no free-delivery threshold.
 export const DELIVERY_FEE = siteConfig.deliveryFee;
-export const EXTRA_TOPPING_PRICE = siteConfig.extraToppingPrice;
+export const EXTRA_FISH_PRICE = siteConfig.extraFishPrice;
 
 export interface Testimonial {
   quote: string;
@@ -191,52 +378,24 @@ export interface Testimonial {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "The Caesar is the first one I've had where I can taste the lemon. I get it twice a week.",
+      "The guppies arrived active and bright. The packing was simple and safe, and the care note made setup easy.",
     name: "Maya R.",
-    note: "office lunch regular",
+    note: "first aquarium owner",
   },
   {
     quote:
-      "My kids pick their own toppings and actually finish the bowl. The five-minute wait helps.",
+      "Our mollies settled in the same evening. The fish were healthy and the delivery was well handled.",
     name: "Daniel K.",
-    note: "Saturday visitor",
+    note: "community tank keeper",
   },
   {
     quote:
-      "I train at noon and need protein without a heavy meal. The grain bowl does exactly that.",
+      "Good healthy fish and clear care tips. The neon tetras are now the brightest part of my planted tank.",
     name: "Priya S.",
-    note: "runner",
+    note: "planted tank hobbyist",
   },
 ];
 
-export interface JournalPost {
-  slug: string;
-  title: string;
-  text: string;
-  image: string;
-  alt: string;
-}
-
-export const JOURNAL: JournalPost[] = [
-  {
-    slug: "chop-herbs-last",
-    title: "Chop herbs last, so they stay green",
-    text: "Herbs bruise fast. We chop them after everything else and fold them through at the end.",
-    image: "/images/herbs-chopping.webp",
-    alt: "Hands chopping fresh parsley on a wooden board",
-  },
-  {
-    slug: "house-dressing-four-ingredients",
-    title: "A house dressing in four ingredients",
-    text: "Yogurt, lemon, garlic and mustard. That is the whole Caesar dressing, whisked each morning.",
-    image: "/images/caesar-bowl.webp",
-    alt: "A Caesar bowl with shaved parmesan and croutons",
-  },
-  {
-    slug: "what-november-brings",
-    title: "What November brings to the counter",
-    text: "Cabbage, carrots and the last tomatoes. The Market Garden Bowl leans on all three this month.",
-    image: "/images/garden-crate.jpg",
-    alt: "A wooden crate of harvested vegetables held up in a garden",
-  },
-];
+// Blog posts used to live here as the JOURNAL list. They now live as
+// `.md` files in `content/blog/`, read by `src/lib/blog.ts` (see
+// ADDING-BLOG-POSTS.md) — one file per post, no code editing needed.
