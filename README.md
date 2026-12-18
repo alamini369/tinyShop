@@ -1,6 +1,6 @@
-# AquaZone — Next.js ecommerce app (no backend)
+# TinyShop — Next.js ecommerce app (no backend)
 
-A full working Next.js App Router shop for an ornamental-fish seller.
+A full working Next.js App Router shop for an online seller.
 All wording, prices and photos are sample content stored in local files.
 Nothing was copied from any outside template site.
 
